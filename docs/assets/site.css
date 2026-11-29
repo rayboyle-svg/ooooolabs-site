@@ -681,3 +681,9 @@ blockquote{border-left:2px solid var(--toward);padding-left:18px}
 .fw .leg p b{font-weight:600}
 @media (max-width:900px){.fw{grid-template-columns:1fr;padding:20px 16px 24px}}
 @media (max-width:900px){.fw{padding:16px 8px 24px}.fw .leg{padding:0 10px}}
+/* Toned down (Nov 29) */
+.fw .gn{font-size:24px;font-weight:500}
+.fw .cn{font-size:21px;font-weight:500}
+.fw .rn{font-size:16px;font-weight:500}
+.case3 .cfig b{font-size:27px;letter-spacing:-.01em}
+@media (max-width:900px){.case3 .cfig b{font-size:29px}}
