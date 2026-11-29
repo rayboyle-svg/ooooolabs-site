@@ -640,13 +640,27 @@ main section{display:block}
 .fw{background:var(--tint);padding:0 22px;border-top-color:var(--toward)}
 .fw .fwb{border-bottom-color:rgba(31,58,147,.28)} .fw .fwb:last-child{border-bottom:0}
 .fw .bl{color:var(--toward)}
-.frow.sbp{background:var(--tint);padding:22px 22px 22px}
-.frow.sbp .dev{background:var(--paper)}
-main p a,main .sr a,main blockquote footer a,main .allml a{color:var(--toward);text-decoration-color:rgba(31,58,147,.4)}
-main p a:hover,main .sr a:hover,main blockquote footer a:hover,main .allml a:hover{text-decoration-color:var(--toward)}
+main p a,main blockquote footer a,main .allml a{color:var(--toward);text-decoration-color:rgba(31,58,147,.4)}
+main p a:hover,main blockquote footer a:hover,main .allml a:hover{text-decoration-color:var(--toward)}
 nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--toward);color:var(--toward)}
 .btn:hover{background:var(--toward);border-color:var(--toward);color:#fff}
 blockquote{border-left:2px solid var(--toward);padding-left:18px}
-@media (max-width:900px){.fw{padding:0 16px}.frow.sbp{padding:18px 16px}}
+@media (max-width:900px){.fw{padding:0 16px}}
 .q3 blockquote{border-left:2px solid var(--toward);padding-left:14px}
 .band4 dd a,.docs a{text-decoration-color:rgba(31,58,147,.45)} .band4 dd a:hover,.docs a:hover{color:var(--toward)}
+
+/* Artist pass (Nov 29): readable greys, large figures, heavier scoreboard lines, phone menu. */
+:root{--faint:#767676}
+.quiet,.samp,.fig .foot,figcaption,.fsrc,.themes .from,.state,.areas4 .stat{color:var(--faint)}
+.case3 .cfig b{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin-bottom:8px;white-space:nowrap}
+.four .big{font-size:40px;letter-spacing:-.02em;line-height:1.1}
+.trk{height:66px}
+.base{top:41px;height:3px}
+.cov{top:38px;height:9px}
+.trk .s{top:30px;height:25px;width:2px}
+.trk .t{top:26px;height:33px;width:4px}
+.now{top:32px;width:21px;height:21px;margin-left:-10.5px}
+.nv{top:0;font-size:17px;font-weight:600}
+.head{top:34px}
+@media (max-width:900px){.case3 .cfig b{font-size:38px}.four .big{font-size:30px}}
+@media (max-width:820px){header nav{gap:0;justify-content:space-between;font-size:13px;overflow-x:visible}}

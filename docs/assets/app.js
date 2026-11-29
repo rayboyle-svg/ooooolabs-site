@@ -129,7 +129,14 @@ var x0=230,w=440,g="";
 B.forEach(function(b,i){var y=14+i*38,len=b[1]/3.6*w,ai=b[2];
   g+='<text x="'+(x0-12)+'" y="'+(y+14)+'" text-anchor="end"'+(ai?' font-weight="600"':'')+'>'+b[0]+'</text><rect x="'+x0+'" y="'+(ai===2?y+.75:y)+'" width="'+len+'" height="'+(ai===2?18.5:20)+'" fill="'+(ai===1?'#111':ai===2?'#fff':'#B5B5B5')+'"'+(ai===2?' stroke="#111" stroke-width="1.5" stroke-dasharray="4 3"':'')+'/><text x="'+(x0+len+8)+'" y="'+(y+14)+'" font-family="IBM Plex Mono, monospace"'+(ai?' font-weight="600"':'')+'>'+(ai===2?'3.2%':b[1].toFixed(2)+'%')+'</text>';});
 g+='<line x1="'+x0+'" y1="8" x2="'+x0+'" y2="280" stroke="#111" stroke-width="1"/>';
-if($("bars"))$("bars").innerHTML=g;
+if($("bars")){
+  if(window.innerWidth<700){ // phone: label above each bar, readable at 1:1
+    var sv=$("bars").closest("svg")||$("bars"), W=340, g2="";
+    B.forEach(function(b,i){var y=8+i*50,len=b[1]/3.6*(W-64),ai=b[2];
+      g2+='<text x="0" y="'+(y+13)+'" font-size="14"'+(ai?' font-weight="600"':'')+'>'+b[0]+'</text><rect x="0" y="'+(y+20)+'" width="'+len+'" height="16" fill="'+(ai===1?'#111':ai===2?'#fff':'#B5B5B5')+'"'+(ai===2?' stroke="#111" stroke-width="1.5" stroke-dasharray="4 3"':'')+'/><text x="'+(len+8)+'" y="'+(y+33)+'" font-size="14" font-family="IBM Plex Mono, monospace"'+(ai?' font-weight="600"':'')+'>'+(ai===2?'3.2%':b[1].toFixed(2)+'%')+'</text>';});
+    sv.setAttribute("viewBox","0 0 "+W+" 356"); $("bars").innerHTML=g2;
+  } else $("bars").innerHTML=g;
+}
 
 // Page start-up
 if($("mcount"))$("mcount").textContent=T.reduce(function(s,x){return s+x.m.length},0);
