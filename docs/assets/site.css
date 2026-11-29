@@ -634,3 +634,18 @@ main section{display:block}
 
 .std{margin:6px 0 14px;padding-left:20px;max-width:660px}.std li{margin:5px 0}
 .rep{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:1px 5px;margin-right:4px}
+
+/* Color pass (Nov 29): the one blue, used for "go toward" actions, and one pale tint of it. */
+:root{--tint:#F2F4FB}
+.fw{background:var(--tint);padding:0 22px;border-top-color:var(--toward)}
+.fw .fwb{border-bottom-color:rgba(31,58,147,.28)} .fw .fwb:last-child{border-bottom:0}
+.fw .bl{color:var(--toward)}
+.frow.sbp{background:var(--tint);padding:22px 22px 22px}
+.frow.sbp .dev{background:var(--paper)}
+main p a,main .sr a,main blockquote footer a,main .allml a{color:var(--toward);text-decoration-color:rgba(31,58,147,.4)}
+main p a:hover,main .sr a:hover,main blockquote footer a:hover,main .allml a:hover{text-decoration-color:var(--toward)}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--toward);color:var(--toward)}
+.btn:hover{background:var(--toward);border-color:var(--toward);color:#fff}
+blockquote{border-left:2px solid var(--toward);padding-left:18px}
+@media (max-width:900px){.fw{padding:0 16px}.frow.sbp{padding:18px 16px}}
+.q3 blockquote{border-left:2px solid var(--toward);padding-left:14px}
