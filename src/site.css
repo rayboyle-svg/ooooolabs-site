@@ -649,3 +649,4 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--toward);color:v
 blockquote{border-left:2px solid var(--toward);padding-left:18px}
 @media (max-width:900px){.fw{padding:0 16px}.frow.sbp{padding:18px 16px}}
 .q3 blockquote{border-left:2px solid var(--toward);padding-left:14px}
+.band4 dd a,.docs a{text-decoration-color:rgba(31,58,147,.45)} .band4 dd a:hover,.docs a:hover{color:var(--toward)}
