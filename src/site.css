@@ -664,3 +664,20 @@ blockquote{border-left:2px solid var(--toward);padding-left:18px}
 .head{top:34px}
 @media (max-width:900px){.case3 .cfig b{font-size:38px}.four .big{font-size:30px}}
 @media (max-width:820px){header nav{gap:0;justify-content:space-between;font-size:13px;overflow-x:visible}}
+
+/* Framework figure (Nov 29): seven equal circles that touch, held by a ring; definitions in a list. */
+.fw{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:20px 56px;align-items:center;padding:34px 34px 36px}
+.fw svg{width:100%;height:auto;display:block}
+.fw svg a{text-decoration:none;cursor:pointer}
+.fw svg a:hover circle{stroke-width:2.5}
+.fw .gn{font-family:var(--serif);font-weight:600;font-size:28px;text-anchor:middle;fill:#111}
+.fw .cn{font-family:var(--serif);font-weight:600;font-size:24px;text-anchor:middle;fill:#fff}
+.fw .rn{font-family:var(--sans);font-weight:600;font-size:18px;letter-spacing:.22em;text-transform:uppercase;fill:#111}
+.fw .leg h4{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--toward);margin:0 0 8px}
+.fw .leg div+div{margin-top:22px;padding-top:20px;border-top:1px solid rgba(31,58,147,.28)}
+.fw .leg p{margin:0 0 7px;font-size:16.5px;line-height:1.4;color:var(--grey);max-width:none}
+.fw .leg p a{color:var(--ink);text-decoration:none}
+.fw .leg p a:hover{color:var(--toward)}
+.fw .leg p b{font-weight:600}
+@media (max-width:900px){.fw{grid-template-columns:1fr;padding:20px 16px 24px}}
+@media (max-width:900px){.fw{padding:16px 8px 24px}.fw .leg{padding:0 10px}}

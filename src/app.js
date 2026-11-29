@@ -40,12 +40,18 @@ function figRow(x,full){
 var KNOW='<span><i class="k-now"></i>Where we are</span><span><i class="k-pace"></i>Where we should be by now</span>', KPROT='<span><i class="k-on"></i>Law in at least one place</span><span><i class="k-off"></i>No binding rule</span>';
 var KEY='<div class="fkey">'+KNOW+'</div>';
 // Cover: the framework, names and definitions only.
-if($("fig-cover"))(function(){var out="",open=false;
-  T.forEach(function(x){
-    if(GLAB[x.k]){if(open)out+='</div></div>';out+='<div class="fwb"><span class="bl">'+GLAB[x.k]+'</span><div class="cells'+(x.k==="ecology"?' c6':'')+'">';open=true}
-    out+='<a href="'+U(x.k)+'"><strong>'+esc(x.t)+'</strong><span>'+esc(x.def)+'</span></a>';
-  });
-  $("fig-cover").innerHTML=out+'</div></div>';
+if($("fig-cover"))(function(){
+  // The framework as one figure: seven equal circles that touch, held by a ring.
+  var P=T[0], G=T.slice(1,7), A=T[7], cx=300, r=84;
+  var svg='<svg viewBox="0 0 600 600" role="img" aria-label="The framework: the person at the center, six goals touching it, held by the ring of building and governing AI."><defs><path id="fwarc" d="M 21 300 A 279 279 0 0 0 579 300"/></defs>'+
+    '<a href="'+U(A.k)+'"><circle cx="300" cy="300" r="292" fill="#fff" stroke="#111" stroke-width="2.25"/><text class="rn"><textPath href="#fwarc" startOffset="50%" text-anchor="middle">'+esc(A.t)+'</textPath></text></a>'+
+    '<circle cx="300" cy="300" r="253" fill="#fff" stroke="#111" stroke-width="1.25"/>';
+  G.forEach(function(x,i){var an=(-90+60*i)*Math.PI/180, X=(cx+2*r*Math.cos(an)).toFixed(1), Y=cx+2*r*Math.sin(an), w=x.t.split(" ");
+    svg+='<a href="'+U(x.k)+'"><circle cx="'+X+'" cy="'+Y.toFixed(1)+'" r="'+r+'" fill="#fff" stroke="#111" stroke-width="1.25"/>'+
+      (w.length===1?'<text x="'+X+'" y="'+(Y+9).toFixed(1)+'" class="gn">'+esc(x.t)+'</text>':'<text x="'+X+'" y="'+(Y-6).toFixed(1)+'" class="gn">'+esc(w[0])+'</text><text x="'+X+'" y="'+(Y+24).toFixed(1)+'" class="gn">'+esc(w.slice(1).join(" "))+'</text>')+'</a>';});
+  svg+='<a href="'+U(P.k)+'"><circle cx="300" cy="300" r="'+r+'" fill="#1F3A93"/>'+["Dignity,","rights and","institutions"].map(function(t,j){return '<text x="300" y="'+(279+j*28)+'" class="cn">'+t+'</text>'}).join("")+'</a></svg>';
+  var li=function(x){return '<p><a href="'+U(x.k)+'"><b>'+esc(x.t)+'.</b></a> '+esc(x.def)+'</p>'};
+  $("fig-cover").innerHTML=svg+'<div class="leg"><div><h4>'+GLAB.institutions+'</h4>'+li(P)+'</div><div><h4>'+GLAB.ecology+'</h4>'+G.map(li).join("")+'</div><div><h4>'+GLAB["governing-ai"]+'</h4>'+li(A)+'</div></div>';
 })();
 // Scoreboard
 if($("sb-goals"))(function(){var W=["none","one","two","three","four","five","six","seven","eight"];

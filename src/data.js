@@ -28,7 +28,7 @@ var T=[
 ];
 // One order everywhere: the person, the planet and its people, then how AI is built and governed.
 var ORD=["institutions","ecology","climate","food","security","health","education","governing-ai"];
-var GLAB={institutions:"Where it starts: the person",ecology:"What the world set out to do, for the planet and its people","governing-ai":"What it rests on"};
+var GLAB={institutions:"At the center: the person",ecology:"Around it: what the world set out to do","governing-ai":"The ring: what holds it"};
 T.sort(function(a,b){return ORD.indexOf(a.k)-ORD.indexOf(b.k)});
 var TK={};T.forEach(function(x){TK[x.k]=x});
 // List one: events with evidence. [sort, date, kind, sentence, themes, value, source, url]
