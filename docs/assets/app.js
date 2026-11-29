@@ -63,7 +63,7 @@ if($("sb-goals"))(function(){var W=["none","one","two","three","four","five","si
 var VF=null, cur=null, f1="all", f2="all", sort2="moved", n1=5, n2=5;
 function evRow(e){
   var th=e[4].map(function(k){return '<a href="'+U(k)+'">'+esc(TK[k].t)+'</a>'}).join(", ");
-  var src=e[7]?'<a href="'+e[7]+'">'+esc(e[6])+" ↗"+'</a>':esc(e[6])+' <span class="quiet">· link to add</span>';
+  var src=e[7]?(e[8]?'<span class="rep">Reported</span> ':'')+'<a href="'+e[7]+'">'+esc(e[6])+" ↗"+'</a>':esc(e[6])+' <span class="quiet">· link to add</span>';
   return '<li class="'+e[2]+'"><span class="d">'+esc(e[1])+'</span><span class="b"><span class="kind '+e[2]+'">'+(e[2]==="harm"?"Harm":"Advance")+'</span>'+esc(e[3])+
    '<button type="button" class="tagl vt" data-vf="'+esc(e[5])+'">'+(e[2]==="harm"?"Works against":"Supports")+': '+esc(e[5])+'</button></span><span class="th">'+th+'</span><span class="sr">'+src+'</span></li>';
 }

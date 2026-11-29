@@ -631,3 +631,6 @@ ul.vals b{font-family:var(--mono);font-weight:500;font-size:30px;line-height:1}
 .draft span{font-weight:400;letter-spacing:.04em;text-transform:none;opacity:.8}
 main section{display:block}
 .soon{font-family:var(--sans);font-size:13.5px;color:var(--grey)}
+
+.std{margin:6px 0 14px;padding-left:20px;max-width:660px}.std li{margin:5px 0}
+.rep{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:1px 5px;margin-right:4px}
