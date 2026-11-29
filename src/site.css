@@ -687,3 +687,5 @@ blockquote{border-left:2px solid var(--toward);padding-left:18px}
 .fw .rn{font-size:16px;font-weight:500}
 .case3 .cfig b{font-size:27px;letter-spacing:-.01em}
 @media (max-width:900px){.case3 .cfig b{font-size:29px}}
+
+ul.ev li.noeffect,ul.feed li.noeffect{border-left-color:var(--light)} ul.L .kind.noeffect,ul.feed .kind.noeffect{color:var(--grey)}

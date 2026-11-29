@@ -70,8 +70,8 @@ var VF=null, cur=null, f1="all", f2="all", sort2="moved", n1=5, n2=5;
 function evRow(e){
   var th=e[4].map(function(k){return '<a href="'+U(k)+'">'+esc(TK[k].t)+'</a>'}).join(", ");
   var src=e[7]?(e[8]?'<span class="rep">'+esc(e[8])+'</span> ':'')+'<a href="'+e[7]+'">'+esc(e[6])+" ↗"+'</a>':esc(e[6])+' <span class="quiet">· link to add</span>';
-  return '<li class="'+e[2]+'"><span class="d">'+esc(e[1])+'</span><span class="b"><span class="kind '+e[2]+'">'+(e[2]==="harm"?"Harm":"Advance")+'</span>'+esc(e[3])+
-   '<button type="button" class="tagl vt" data-vf="'+esc(e[5])+'">'+(e[2]==="harm"?"Works against":"Supports")+': '+esc(e[5])+'</button></span><span class="th">'+th+'</span><span class="sr">'+src+'</span></li>';
+  return '<li class="'+e[2]+'"><span class="d">'+esc(e[1])+'</span><span class="b"><span class="kind '+e[2]+'">'+({harm:"Harm",advance:"Advance",noeffect:"No effect found"}[e[2]])+'</span>'+esc(e[3])+
+   '<button type="button" class="tagl vt" data-vf="'+esc(e[5])+'">'+({harm:"Works against",advance:"Supports",noeffect:"Tested for"}[e[2]])+': '+esc(e[5])+'</button></span><span class="th">'+th+'</span><span class="sr">'+src+'</span></li>';
 }
 function stage(n){var s='<span class="pips" aria-hidden="true">';for(var i=0;i<5;i++)s+='<i class="'+(i<=n?'f':'')+'"></i>';return s+'</span>'+STAGES[n]}
 function inRow(r){
@@ -94,7 +94,7 @@ function renderThemes(){
      (cur.full?'<p class="more">The commitment tracks many more. <a href="'+cur.full+'">See the full official set ↗</a></p>':'<p class="more">No official set of measures exists for this theme.</p>')+'<p class="more"><a href="'+U("measures")+'?first='+cur.k+'">See all measures across the eight themes →</a></p>'+'</details>'
     :'<p class="lede">Choose a theme to see where it stands.</p>';
   var e1=ev.filter(function(e){return f1==="all"||e[2]===f1}).sort(function(a,b){return a[0]<b[0]?1:-1});
-  $("l1c").innerHTML=seg("f1",[["all","All"],["harm","Harms"],["advance","Advances"]],f1);
+  $("l1c").innerHTML=seg("f1",[["all","All"],["harm","Harms"],["advance","Advances"],["noeffect","No effect"]],f1);
   $("l1").innerHTML=e1.length?e1.slice(0,n1).map(evRow).join(""):'<li class="none">'+(VF?'Nothing on file for this value here.':'In preparation.')+'</li>';
   $("l1m").hidden=e1.length<=n1; $("l1n").textContent=e1.length?"Showing "+Math.min(n1,e1.length)+" of "+e1.length:"";
   var P=inn.filter(function(r){return r[2]==="Policy"}).length;
