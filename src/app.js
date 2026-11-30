@@ -55,14 +55,14 @@ if($("fig-cover"))(function(){
 })();
 // Scoreboard
 if($("sb-goals"))(function(){var W=["none","one","two","three","four","five","six","seven","eight"];
-  var G=T.filter(function(x){return x.lead&&x.k!=="governing-ai"}), on=G.filter(function(x){return x.lead.pace!=null&&x.lead.p>=x.lead.pace}).length, AI=TK["governing-ai"], P=TK["institutions"];
-  $("finding").textContent="Of the "+W[G.length]+" world goals we track, "+W[on]+(on===1?" is":on?" are":" is")+" on pace. The governance of AI itself has "+(AI.lead.p<0?"moved further from its target.":"not reached its target.")+" For human dignity, the scoreboard is under construction.";
+  var G=T.filter(function(x){return x.lead&&x.k!=="governing-ai"&&x.k!=="institutions"}), on=G.filter(function(x){return x.lead.pace!=null&&x.lead.p>=x.lead.pace}).length, AI=TK["governing-ai"], P=TK["institutions"];
+  $("finding").textContent="Of the "+W[G.length]+" world goals we track, "+W[on]+(on===1?" is":on?" are":" is")+" on pace. The governance of AI itself has "+(AI.lead.p<0?"moved further from its target.":"not reached its target.")+" For the average person, rights and freedoms have "+(P.lead.p<0?"declined since 2015.":"improved since 2015.");
   $("sb-goals").innerHTML='<div class="fkey" style="border-top:0;margin-top:0">'+KNOW+'</div>'+G.map(function(x){return figRow(x,false)}).join("");
   $("sb-ai").innerHTML=figRow(AI,false);
   $("sb-person").innerHTML='<div class="frow sbp"><h3 class="fh"><a href="'+U("institutions")+'" style="text-decoration:none">'+esc(P.t)+'</a></h3><p class="fdef">'+esc(P.def)+'</p>'+
    '<p class="read">Six values stand behind this theme.</p>'+
    '<ul class="vals">'+VALS.map(function(v){return '<li><span><strong>'+v[0]+'</strong>'+v[1]+'</span></li>'}).join("")+'</ul>'+
-   '<p class="dev"><b>Scoreboard under construction</b> These values are thinly protected in practice. Some protections against AI\'s harms are law in a few places; none covers everyone. <a href="'+U("institutions")+'">See the protections and where they are law →</a></p></div>';
+   '<p class="meas">Lead measure: '+esc(P.lead.m)+'</p><div class="ft">'+track(P.lead,false)+'</div><p class="cap">'+esc(P.lead.cap)+' <a href="'+U("institutions")+'">See the theme →</a></p></div>';
 })();
 
 // Themes page: one page, filtered.
