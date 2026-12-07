@@ -10,17 +10,19 @@ function inT(a,k){return !k||a.indexOf(k)>=0}
 
 // The figure: one line per theme.
 function X(f){return f>=0?16+f*84:16+Math.max(f,-.5)*32}
-function track(l,full){
+function vc(x){return x.s==="Moving away"?"away":x.c==="toward"?"to":"hold"}
+function track(l,full,v){
   if(!l)return '<div class="trk"><span class="base none"></span></div>';
-  var n=X(l.p);
+  var n=X(l.p), k=(v||(l.p<0?"away":"to")), kc=k==="away"?" bk":k==="hold"?" ink":"";
   return '<div class="trk"><span class="base"></span><span class="s"></span><span class="t"></span>'+
    (l.p>0?'<span class="cov" style="left:16%;width:'+(n-16)+'%"></span>':'')+
    (l.p<0?'<span class="lost" style="left:'+n+'%;width:'+(16-n)+'%"></span>':'')+
    (l.pace!=null?'<span class="pace" style="left:'+X(l.pace)+'%"></span>':'')+
-   '<span class="now'+(l.p<0?' bk':'')+'" style="left:'+n+'%"></span>'+
-   '<span class="nv'+(l.p<0?' bk':'')+'" style="left:'+Math.max(n,6)+'%">'+esc(l.now)+'</span></div>'+
-   (full?'<div class="ends"><span>Start <b>'+esc(l.s)+'</b></span><span>Target <b>'+esc(l.g)+'</b></span></div>':'');
+   '<span class="now'+kc+'" style="left:'+n+'%"></span>'+
+   '<span class="nv'+kc+'" style="left:'+Math.max(n,13)+'%">Now '+esc(l.now)+'</span></div>'+
+   '<div class="ends"><span>Start <b>'+esc(l.s)+'</b></span><span>Target <b>'+esc(l.g)+'</b></span></div>';
 }
+function verdict(x){return '<span class="pct v '+vc(x)+'">'+esc(x.s)+'</span>'}
 function pct(l){return !l?'<span class="pct" style="color:var(--light)">No lead measure yet</span>':l.p<0?'<span class="pct">Moved away</span>':'<span class="pct to">'+Math.round(l.p*100)+'% of the way</span>'}
 function protList(x){return '<ul class="prot">'+x.prot.map(function(p){return '<li><i class="'+(p[0]?'on':'off')+'"></i><span>'+esc(p[1])+'</span><em>'+esc(p[2])+'</em></li>'}).join("")+'</ul>'}
 var PSUM="Protections are law in a few places. None is law everywhere.";
@@ -31,10 +33,10 @@ function figRow(x,full){
     return '<a class="frow c pr" href="'+U(x.k)+'"><h3 class="fh">'+esc(x.t)+'</h3><span class="pct">Protections</span><p class="fdef">'+esc(x.def)+'</p><div class="ft">'+protList(x)+'</div><p class="cap">'+PSUM+' <span>See AI\'s impact →</span></p></a>';
   }
   if(full)return '<div class="frow"><div class="top"><h3 class="fh">'+esc(x.t)+'</h3>'+pct(l)+'</div><p style="margin:6px 0 0"><span class="st left '+x.c+'">'+esc(x.s)+'</span></p><p class="fdef">'+esc(x.def)+'</p>'+
-   '<p class="meas">'+(l?(n>1?'Lead measure, one of '+n+' we follow: ':'Lead measure: ')+esc(l.m):'The commitments set a direction here, with few numbers.')+'</p>'+track(l,true)+
+   '<p class="meas">'+(l?(n>1?'Lead measure, one of '+n+' we follow: ':'Lead measure: ')+esc(l.m):'The commitments set a direction here, with few numbers.')+'</p>'+track(l,true,vc(x))+
    (l?'<p class="read">'+esc(l.r)+'</p><p class="fsrc">'+esc(l.src)+'</p>':'')+'</div>';
-  return '<a class="frow c" href="'+U(x.k)+'"><h3 class="fh">'+esc(x.t)+'</h3>'+pct(l)+'<p class="fdef">'+esc(x.def)+'</p>'+
-   '<div class="ft">'+track(l,false)+'</div><p class="cap">'+(l?esc(l.cap):'The commitments set a direction here, with few numbers. No lead measure chosen yet.')+
+  return '<a class="frow c" href="'+U(x.k)+'"><h3 class="fh">'+esc(x.t)+'</h3>'+(l?verdict(x):pct(l))+'<p class="fdef">'+esc(x.def)+'</p>'+
+   '<div class="ft">'+track(l,false,l?vc(x):null)+'</div><p class="cap">'+(l?esc(l.cap):'The commitments set a direction here, with few numbers. No lead measure chosen yet.')+
    ' <span>'+(l&&n>1?'One of '+n+' measures we follow':plural(n,'measure')+' we follow')+' →</span></p></a>';
 }
 var KNOW='<span><i class="k-now"></i>Where we are</span><span><i class="k-pace"></i>Where we should be by now</span>', KPROT='<span><i class="k-on"></i>Law in at least one place</span><span><i class="k-off"></i>No binding rule</span>';
@@ -42,8 +44,8 @@ var KEY='<div class="fkey">'+KNOW+'</div>';
 // Cover: the framework, names and definitions only.
 if($("fig-cover"))(function(){
   // The framework as one figure: seven equal circles that touch, held by a ring.
-  var P=T[0], G=T.slice(1,7), A=T[7], cx=300, r=84;
-  var svg='<svg viewBox="0 0 600 600" role="img" aria-label="The framework: the person at the center, six goals touching it, held by the ring of building and governing AI."><defs><path id="fwarc" d="M 21 300 A 279 279 0 0 0 579 300"/></defs>'+
+  var P=TK["institutions"], A=TK["governing-ai"], G=T.filter(function(x){return x!==P&&x!==A}), cx=300, r=84;
+  var svg='<svg viewBox="0 0 600 600" role="img" aria-label="The framework: the person at the center, six goals touching it, inside the ring of safe and governed AI, which comes first."><defs><path id="fwarc" d="M 21 300 A 279 279 0 0 0 579 300"/></defs>'+
     '<a href="'+U(A.k)+'"><circle cx="300" cy="300" r="292" fill="#fff" stroke="#111" stroke-width="2.25"/><text class="rn"><textPath href="#fwarc" startOffset="50%" text-anchor="middle">'+esc(A.t)+'</textPath></text></a>'+
     '<circle cx="300" cy="300" r="253" fill="#fff" stroke="#111" stroke-width="1.25"/>';
   G.forEach(function(x,i){var an=(-90+60*i)*Math.PI/180, X=(cx+2*r*Math.cos(an)).toFixed(1), Y=cx+2*r*Math.sin(an), w=x.t.split(" ");
@@ -51,18 +53,18 @@ if($("fig-cover"))(function(){
       (w.length===1?'<text x="'+X+'" y="'+(Y+9).toFixed(1)+'" class="gn">'+esc(x.t)+'</text>':'<text x="'+X+'" y="'+(Y-6).toFixed(1)+'" class="gn">'+esc(w[0])+'</text><text x="'+X+'" y="'+(Y+24).toFixed(1)+'" class="gn">'+esc(w.slice(1).join(" "))+'</text>')+'</a>';});
   svg+='<a href="'+U(P.k)+'"><circle cx="300" cy="300" r="'+r+'" fill="#1F3A93"/>'+["Dignity,","rights and","institutions"].map(function(t,j){return '<text x="300" y="'+(279+j*28)+'" class="cn">'+t+'</text>'}).join("")+'</a></svg>';
   var li=function(x){return '<p><a href="'+U(x.k)+'"><b>'+esc(x.t)+'.</b></a> '+esc(x.def)+'</p>'};
-  $("fig-cover").innerHTML=svg+'<div class="leg"><div><h4>'+GLAB.institutions+'</h4>'+li(P)+'</div><div><h4>'+GLAB.ecology+'</h4>'+G.map(li).join("")+'</div><div><h4>'+GLAB["governing-ai"]+'</h4>'+li(A)+'</div></div>';
+  $("fig-cover").innerHTML=svg+'<div class="leg"><div><h4>'+GLAB["governing-ai"]+'</h4>'+li(A).replace('</p>',' Nothing inside it holds without this.</p>')+'</div><div><h4>'+GLAB.institutions+'</h4>'+li(P)+'</div><div><h4>'+GLAB.ecology+'</h4>'+G.map(li).join("")+'</div></div>';
 })();
 // Scoreboard
 if($("sb-goals"))(function(){var W=["none","one","two","three","four","five","six","seven","eight"];
   var G=T.filter(function(x){return x.lead&&x.k!=="governing-ai"&&x.k!=="institutions"}), on=G.filter(function(x){return x.lead.pace!=null&&x.lead.p>=x.lead.pace}).length, AI=TK["governing-ai"], P=TK["institutions"];
-  $("finding").textContent="Of the "+W[G.length]+" world goals we track, "+W[on]+(on===1?" is":on?" are":" is")+" on pace. The governance of AI itself has "+(AI.lead.p<0?"moved further from its target.":"not reached its target.")+" For the average person, rights and freedoms have "+(P.lead.p<0?"declined since 2015.":"improved since 2015.");
+  $("finding").textContent="The condition comes first: the safety and governance of AI has "+(AI.lead.p<0?"moved further from its target.":"not reached its target.")+" For the average person, rights and freedoms have "+(P.lead.p<0?"declined since 2015.":"improved since 2015.")+" Of the "+W[G.length]+" world goals we track, "+W[on]+(on===1?" is":on?" are":" is")+" on pace.";
   $("sb-goals").innerHTML='<div class="fkey" style="border-top:0;margin-top:0">'+KNOW+'</div>'+G.map(function(x){return figRow(x,false)}).join("");
   $("sb-ai").innerHTML=figRow(AI,false);
   $("sb-person").innerHTML='<div class="frow sbp"><h3 class="fh"><a href="'+U("institutions")+'" style="text-decoration:none">'+esc(P.t)+'</a></h3><p class="fdef">'+esc(P.def)+'</p>'+
    '<p class="read">Six values stand behind this theme.</p>'+
    '<ul class="vals">'+VALS.map(function(v){return '<li><span><strong>'+v[0]+'</strong>'+v[1]+'</span></li>'}).join("")+'</ul>'+
-   '<p class="meas">Lead measure: '+esc(P.lead.m)+'</p><div class="ft">'+track(P.lead,false)+'</div><p class="cap">'+esc(P.lead.cap)+' <a href="'+U("institutions")+'">See the theme →</a></p></div>';
+   '<p class="meas">'+verdict(P)+' &nbsp; Lead measure: '+esc(P.lead.m)+'</p><div class="ft">'+track(P.lead,false,vc(P))+'</div><p class="cap">'+esc(P.lead.cap)+' <a href="'+U("institutions")+'">See the theme →</a></p></div>';
 })();
 
 // Themes page: one page, filtered.

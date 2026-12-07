@@ -27,7 +27,7 @@ PAGES = [("", "home", None, None), ("case", "case", None, "The Case"),
          ("scoreboard/measures", "measures", None, "All measures"),
          ("method", "method", None, "How this site works"),
          ("themes", "themes", None, "Themes"),
-         ("ooooolabs", "ooooolabs", None, "OOOOOLabs"),
+         ("ooooolabs", "ooooolabs", None, "What we do"),
          ("about", "about", None, "About")]
 PAGES += [("themes/" + k, "themes", k, t) for k, t in THEMES.items()]
 
