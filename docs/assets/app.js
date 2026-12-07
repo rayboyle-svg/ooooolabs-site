@@ -36,7 +36,7 @@ function figRow(x,full){
    '<p class="meas">'+(l?(n>1?'Lead measure, one of '+n+' we follow: ':'Lead measure: ')+esc(l.m):'The commitments set a direction here, with few numbers.')+'</p>'+track(l,true,vc(x))+
    (l?'<p class="read">'+esc(l.r)+'</p><p class="fsrc">'+esc(l.src)+'</p>':'')+'</div>';
   return '<a class="frow c" href="'+U(x.k)+'"><h3 class="fh">'+esc(x.t)+'</h3>'+(l?verdict(x):pct(l))+'<p class="fdef">'+esc(x.def)+'</p>'+
-   '<div class="ft">'+track(l,false,l?vc(x):null)+'</div><p class="cap">'+(l?esc(l.cap):'The commitments set a direction here, with few numbers. No lead measure chosen yet.')+
+   '<div class="ft">'+track(l,false,l?vc(x):null)+'</div><p class="cap">'+(l?esc(l.m)+'.':'The commitments set a direction here, with few numbers. No lead measure chosen yet.')+
    ' <span>'+(l&&n>1?'One of '+n+' measures we follow':plural(n,'measure')+' we follow')+' →</span></p></a>';
 }
 var KNOW='<span><i class="k-now"></i>Where we are</span><span><i class="k-pace"></i>Where we should be by now</span>', KPROT='<span><i class="k-on"></i>Law in at least one place</span><span><i class="k-off"></i>No binding rule</span>';
@@ -62,9 +62,8 @@ if($("sb-goals"))(function(){var W=["none","one","two","three","four","five","si
   $("sb-goals").innerHTML='<div class="fkey" style="border-top:0;margin-top:0">'+KNOW+'</div>'+G.map(function(x){return figRow(x,false)}).join("");
   $("sb-ai").innerHTML=figRow(AI,false);
   $("sb-person").innerHTML='<div class="frow sbp"><h3 class="fh"><a href="'+U("institutions")+'" style="text-decoration:none">'+esc(P.t)+'</a></h3><p class="fdef">'+esc(P.def)+'</p>'+
-   '<p class="read">Six values stand behind this theme.</p>'+
-   '<ul class="vals">'+VALS.map(function(v){return '<li><span><strong>'+v[0]+'</strong>'+v[1]+'</span></li>'}).join("")+'</ul>'+
-   '<p class="meas">'+verdict(P)+' &nbsp; Lead measure: '+esc(P.lead.m)+'</p><div class="ft">'+track(P.lead,false,vc(P))+'</div><p class="cap">'+esc(P.lead.cap)+' <a href="'+U("institutions")+'">See the theme →</a></p></div>';
+   '<details class="allm"><summary>Six values stand behind this theme</summary><ul class="vals">'+VALS.map(function(v){return '<li><span><strong>'+v[0]+'</strong>'+v[1]+'</span></li>'}).join("")+'</ul></details>'+
+   '<p class="meas">'+verdict(P)+' &nbsp; Lead measure: '+esc(P.lead.m)+'</p><div class="ft">'+track(P.lead,false,vc(P))+'</div><p class="cap"><a href="'+U("institutions")+'">See the theme →</a></p></div>';
 })();
 
 // Themes page: one page, filtered.
