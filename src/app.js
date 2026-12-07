@@ -58,7 +58,7 @@ if($("fig-cover"))(function(){
 // Scoreboard
 if($("sb-goals"))(function(){var W=["none","one","two","three","four","five","six","seven","eight"];
   var G=T.filter(function(x){return x.lead&&x.k!=="governing-ai"&&x.k!=="institutions"}), on=G.filter(function(x){return x.lead.pace!=null&&x.lead.p>=x.lead.pace}).length, AI=TK["governing-ai"], P=TK["institutions"];
-  $("finding").textContent="The condition comes first: the safety and governance of AI has "+(AI.lead.p<0?"moved further from its target.":"not reached its target.")+" For the average person, rights and freedoms have "+(P.lead.p<0?"declined since 2015.":"improved since 2015.")+" Of the "+W[G.length]+" world goals we track, "+W[on]+(on===1?" is":on?" are":" is")+" on pace.";
+  $("finding").textContent="The condition comes first, and it is "+(AI.lead.p>=1?"met.":"not met: no leading AI company earns a good grade for safety.")+" For the average person, rights and freedoms have "+(P.lead.p<0?"declined since 2015.":"improved since 2015.")+" Of the "+W[G.length]+" world goals we track, "+W[on]+(on===1?" is":on?" are":" is")+" on pace.";
   $("sb-goals").innerHTML='<div class="fkey" style="border-top:0;margin-top:0">'+KNOW+'</div>'+G.map(function(x){return figRow(x,false)}).join("");
   $("sb-ai").innerHTML=figRow(AI,false);
   $("sb-person").innerHTML='<div class="frow sbp"><h3 class="fh"><a href="'+U("institutions")+'" style="text-decoration:none">'+esc(P.t)+'</a></h3><p class="fdef">'+esc(P.def)+'</p>'+
