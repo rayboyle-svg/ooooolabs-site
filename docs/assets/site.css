@@ -69,12 +69,9 @@ p{margin:0 0 16px}
 
 /* the eight themes: the site's one bold figure */
 .themes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:1px solid var(--rule)}
-.themes.pair{grid-template-columns:repeat(2,1fr)}
-.themes a{display:block;text-decoration:none;padding:24px 24px 24px 0;border-bottom:1px solid var(--rule);min-height:168px;transition:background .15s}
+.themes.themes a{display:block;text-decoration:none;padding:24px 24px 24px 0;border-bottom:1px solid var(--rule);min-height:168px;transition:background .15s}
 .themes a:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--rule)}
-.themes.pair a:not(:nth-child(3n+1)){padding-left:0;border-left:0}
-.themes.pair a:nth-child(2n){padding-left:24px;border-left:1px solid var(--rule)}
-.themes .no{font-family:var(--mono);font-size:12px;color:var(--grey);display:block;margin-bottom:10px}
+.themes.themes.themes .no{font-family:var(--mono);font-size:12px;color:var(--grey);display:block;margin-bottom:10px}
 .themes strong{display:block;font-size:27px;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin-bottom:8px}
 .themes em{display:block;font-size:17px;line-height:1.4;color:var(--ink)}
 .themes .from{display:block;margin-top:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--light)}
@@ -213,10 +210,7 @@ body>footer{border-top:1px solid var(--ink);padding:24px 0 64px;font-family:var(
   .arg,.steps{grid-template-columns:1fr}
   .arg div+div,.steps div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
   .arg div{padding-right:0}
-  .themes,.themes.pair{grid-template-columns:1fr 1fr}
-  .themes a,.themes a:not(:nth-child(3n+1)),.themes.pair a:nth-child(2n){padding:16px 14px 24px 0;border-left:0;min-height:0}
-  .themes a:nth-child(2n),.themes.pair a:nth-child(2n){padding-left:14px;border-left:1px solid var(--rule)}
-  .themes strong{font-size:21px} .themes em{font-size:15.5px}
+  .themes,.themes  .themes a,.themes a:not(:nth-child(3n+1)),.themes  .themes a:nth-child(2n),.themes  .themes strong{font-size:21px} .themes em{font-size:15.5px}
   .signed{grid-template-columns:1fr 1fr}
   .next,.two{grid-template-columns:1fr}
   .next a+a{padding-left:0;border-left:0}
@@ -236,9 +230,7 @@ body>footer{border-top:1px solid var(--ink);padding:24px 0 64px;font-family:var(
   ol.notes .state{grid-column:2}
 }
 @media (max-width:460px){
-  .themes,.themes.pair{grid-template-columns:1fr}
-  .themes a:nth-child(2n),.themes.pair a:nth-child(2n){padding-left:0;border-left:0}
-}
+  .themes,.themes  .themes a:nth-child(2n),.themes}
 
 /* themes index */
 .tidx{border-top:1px solid var(--ink);margin-top:24px}
@@ -763,19 +755,8 @@ blockquote,.q3 blockquote,blockquote.epi{border-left-color:var(--ink)}
 #sb-key{border:0;margin:24px 0 0;padding:0}
 #thead .fig.one{border-top:0;margin-top:0}
 
-/* story: two classrooms (home), closing choice (case) */
-.pair{margin-top:64px;border-top:1px solid var(--ink);padding-top:24px}
-.pair2{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
-.pair2>div{padding:8px 24px 8px 0}
-.pair2>div+div{padding-left:24px;border-left:1px solid var(--rule)}
-.pair .kind{display:block;font-family:var(--sans);letter-spacing:.14em;text-transform:uppercase;font-size:var(--t-label);font-weight:600}
-.pair .kind.advance{color:var(--toward)}
-.pair b{display:block;font-family:var(--mono);font-weight:500;font-size:var(--t-figL);letter-spacing:-.01em;line-height:1.1;margin:8px 0 8px}
-.pair p{font-size:var(--t-body);line-height:1.5;margin:0;max-width:30em}
-.pair p.end{margin-top:24px;max-width:36em}
-.pair+.arg{margin-top:40px}
-@media (max-width:820px){.pair2{grid-template-columns:1fr}.pair2>div{padding-right:0}.pair2>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule);margin-top:16px;padding-top:24px}}
-.choice{margin-top:64px;border-top:1px solid var(--ink);padding-top:24px;max-width:660px}
+/* closing choice (case) */
+@media (max-width:820px){.choice{margin-top:64px;border-top:1px solid var(--ink);padding-top:24px;max-width:660px}
 .choice h2{margin-top:0}
 .choice p{font-size:var(--t-body);line-height:1.5}
 .col .choice{margin-top:40px}.col .choice h3{margin-top:0}
