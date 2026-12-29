@@ -20,7 +20,7 @@ function track(l,full,v){
    (l.pace!=null?'<span class="pace" style="left:'+X(l.pace)+'%"></span>':'')+
    '<span class="now'+kc+'" style="left:'+n+'%"></span>'+
    '<span class="nv'+kc+'" style="left:'+Math.max(n,13)+'%">Now '+esc(l.now)+'</span></div>'+
-   '<div class="ends"><span>Start <b>'+esc(l.s)+'</b></span><span>Target <b>'+esc(l.g)+'</b></span></div>';
+   '<div class="ends"><span>Start <b>'+esc(l.s)+'</b></span><span>'+(l.as?'Our assumption':'Target')+' <b>'+esc(l.g)+'</b></span></div>';
 }
 function verdict(x){return '<span class="pct v '+vc(x)+'">'+esc(x.s)+'</span>'}
 function pct(l){return !l?'<span class="pct" style="color:var(--light)">No lead measure yet</span>':l.p<0?'<span class="pct">Moved away</span>':'<span class="pct to">'+Math.round(l.p*100)+'% of the way</span>'}
@@ -90,7 +90,7 @@ function renderThemes(){
   $("chips").innerHTML='<a href="'+U("themes")+'"'+(!k?' aria-current="true"':'')+'>All</a>'+T.map(function(x){return '<a href="'+U(x.k)+'"'+(k===x.k?' aria-current="true"':'')+'>'+esc(x.t)+'</a>'}).join("");
   var H=ev.filter(function(e){return e[2]==="harm"}).length, A=ev.length-H;
   $("thead").innerHTML=cur?
-    '<div class="fig one">'+(cur.prot?'':KEY)+figRow(cur,true)+'</div><details class="allm"'+(cur.prot?' hidden':'')+'><summary>All '+plural(cur.m.length,"measure")+' for this theme</summary><div class="scroll"><table class="t"><tr><th>Measure</th><th>Target</th><th>Latest reading</th></tr>'+
+    '<div class="fig one">'+(cur.prot?'':KEY)+figRow(cur,true)+'</div><details class="allm"'+(cur.prot?' hidden':'')+'><summary>'+(cur.m.length>1?'All '+plural(cur.m.length,"measure"):'The measure')+' for this theme</summary><div class="scroll"><table class="t"><tr><th>Measure</th><th>Target</th><th>Latest reading</th></tr>'+
      cur.m.map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td><td class="m"'+(m[2]==="Reading to add"?' style="color:var(--light)"':'')+'>'+esc(m[2])+'</td></tr>'}).join("")+'</table></div>'+
      (cur.full?'<p class="more">The commitment tracks many more. <a href="'+cur.full+'">See the full official set ↗</a></p>':'<p class="more">No official set of measures exists for this theme.</p>')+'<p class="more"><a href="'+U("measures")+'?first='+cur.k+'">See all measures across the eight themes →</a></p>'+'</details>'
     :'<p class="lede">Choose a theme to see where it stands.</p>';
