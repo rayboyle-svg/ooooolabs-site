@@ -121,11 +121,11 @@ function chg(v){var w={better:"Better",worse:"Worse"}[v[1]]||"";return esc(v[0])
 var MF=new URLSearchParams(location.search).get("first");
 function renderMeasures(){
   var order=T.slice(); if(MF&&TK[MF]){order=[TK[MF]].concat(T.filter(function(x){return x.k!==MF}))}
-  var q=function(v){return v[1]===""||v[1]==="nc"?' style="color:var(--light)"':''}, na=["To add",""];
-  $("sbt").innerHTML='<tr><th>Measure</th><th>Target</th><th>Latest</th><th>vs last reading</th><th>vs five years ago</th><th>Pace needed</th></tr>'+order.map(function(x){
+  var q=function(v){return v[1]===""||v[1]==="nc"?' style="color:var(--light)"':''};
+  $("sbt").innerHTML='<tr class="hd"><th>Measure</th><th>Target</th><th>Latest</th><th>vs last reading</th><th>vs five years ago</th><th>Pace needed</th></tr>'+order.map(function(x){
     return '<tr class="grp"><td colspan="6"><a href="'+U(x.k)+'">'+esc(x.t)+'</a>'+(x.prot?'<span class="st left">Scoreboard under construction</span>':'<span class="st left '+x.c+'">'+esc(x.s)+'</span>')+'</td></tr>'+x.m.map(function(m,i){
-      var lead=x.lead&&i===0, last=lead?x.sb.last:na, five=lead?x.sb.five:na;
-      return '<tr><td>'+esc(m[0])+(lead?' <span class="leadm">Lead measure</span>':'')+'</td><td>'+esc(m[1])+'</td><td class="m"'+(m[2]==="Reading to add"?' style="color:var(--light)"':'')+'>'+esc(m[2])+'</td><td class="m"'+q(last)+'>'+chg(last)+'</td><td class="m"'+q(five)+'>'+chg(five)+'</td><td class="m"'+(lead?'':' style="color:var(--light)"')+'>'+(lead?esc(x.sb.pace):'To add')+'</td></tr>'}).join("")+
+      var lead=x.lead&&i===0, last=x.sb.last, five=x.sb.five;
+      return '<tr><td>'+esc(m[0])+(lead?' <span class="leadm">Lead measure</span>':'')+'</td><td data-l="Target">'+esc(m[1])+'</td>'+(!lead?'<td class="m" data-l="Latest" colspan="4">'+esc(m[2])+'</td></tr>':'<td class="m" data-l="Latest">'+esc(m[2])+'</td><td class="m" data-l="Last reading"'+q(last)+'>'+chg(last)+'</td><td class="m" data-l="Five years ago"'+q(five)+'>'+chg(five)+'</td><td class="m" data-l="Pace needed">'+esc(x.sb.pace)+'</td></tr>')}).join("")+
       '<tr class="off"><td colspan="6">'+(x.full?'<a href="'+x.full+'">The full official set for this commitment ↗</a>':'No official set of measures exists for this theme.')+'</td></tr>';
   }).join("");
 }
